@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount AI demo film: screenplay and storyboard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#0f1114;--panel2:#15181c;--line:#23272d;--ink:#f4f2ec;--mute:#a3a7ad;--acc:#c6ff3d;--acc-ink:#0a0c06;--blue:#6ea8ff;--gold:#ffc65c;--red:#ff6b6b;--claude:#262624;--claude-ac:#d97757}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:10px 0 14px;font-weight:700;letter-spacing:-.02em}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;max-width:820px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:"Geist Mono",monospace;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.chip.ok{border-color:#3d5a12;color:var(--acc)}
+.chip.build{border-color:#5a4a12;color:var(--gold)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:4px 0}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tl{display:flex;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:16px 0 6px}
+.tl div{display:flex;align-items:center;justify-content:center;font-size:11px;font-family:"Geist Mono",monospace;color:var(--acc-ink);white-space:nowrap;overflow:hidden;border-right:1px solid rgba(0,0,0,.35)}
+.tl .a{background:var(--acc)}.tl .b{background:#9bd02a}.tl .c{background:var(--blue)}.tl .d{background:var(--gold)}.tl .e{background:#b9a6ff}
+.tlk{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute)}
+.tlk span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* storyboard */
+.beat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:26px 0;border-top:1px solid var(--line)}
+.beat:first-of-type{border-top:0}
+.tc{font-family:"Geist Mono",monospace;font-size:12px;color:var(--acc)}
+.beat h3{font-size:20px;margin:4px 0 10px}
+.vo{background:var(--panel2);border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 10px 10px 0;font-size:16px;margin:0 0 12px}
+.vo b{font-family:"Geist Mono",monospace;font-size:11px;color:var(--mute);display:block;font-weight:500;letter-spacing:.06em;margin-bottom:4px}
+dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:14px}
+dt{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+dd{margin:0}
+/* frame */
+.frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;container-type:inline-size;border:1px solid var(--line);
+  background:radial-gradient(60% 70% at 15% 10%,rgba(198,255,61,.16),transparent 60%),radial-gradient(55% 60% at 90% 85%,rgba(110,168,255,.18),transparent 60%),#0a0b0d}
+.frame .tag{position:absolute;top:3%;left:3%;font:500 1.2cqw "Geist Mono",monospace;color:#cfd3d8;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);padding:.4cqw .8cqw;border-radius:99px}
+.win{position:absolute;left:8%;right:8%;top:7%;bottom:16%;border-radius:1.4cqw;background:#101215;border:1px solid #262a30;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);overflow:hidden}
+.win .bar{height:5.5%;min-height:8px;background:#16191d;border-bottom:1px solid #23272d;display:flex;align-items:center;gap:.6cqw;padding-left:1.2cqw}
+.win .bar i{width:.9cqw;height:.9cqw;border-radius:50%;background:#3a3f46}
+.win .bar i:nth-child(1){background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar s{font:500 1cqw Geist;color:#8b9097;text-decoration:none;margin-left:1.4cqw}
+.scr{position:absolute;inset:5.5% 0 0 0;padding:2.2cqw;font-size:1.25cqw;color:#dfe2e6}
+.avatar{position:absolute;right:2.6%;bottom:14.5%;width:15.5%;aspect-ratio:1;border-radius:18%;overflow:hidden;border:.25cqw solid rgba(255,255,255,.14);box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.6);
+  background:linear-gradient(160deg,#2b3038,#14171b);display:flex;align-items:center;justify-content:center;color:#7d838b;font:600 1.4cqw Geist}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.big{right:auto;left:6%;bottom:16%;width:34%}
+.strip{position:absolute;left:0;right:0;bottom:0;height:11.5%;background:#000;display:flex;align-items:center;justify-content:center;padding:0 18%;text-align:center;color:#fff;font:600 1.9cqw/1.25 Geist}
+.zoom{position:absolute;border:.3cqw solid var(--acc);border-radius:1cqw;box-shadow:0 0 0 100cqw rgba(0,0,0,.28)}
+.callout{position:absolute;background:var(--acc);color:var(--acc-ink);font:700 1.15cqw Geist;padding:.5cqw .9cqw;border-radius:99px;white-space:nowrap}
+.mg{position:absolute;inset:0 0 11.5% 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.4cqw;text-align:center}
+.big{font:800 9cqw/0.9 Geist;letter-spacing:-.04em}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.lime{color:var(--acc)}
+.row{display:flex;gap:1cqw;align-items:center}
+.ag{flex:1;background:#171a1f;border:1px solid #2a2f36;border-radius:.9cqw;padding:1cqw;font-size:1.05cqw}
+.ag b{display:block;font-size:1.2cqw;color:#fff;margin-bottom:.3cqw}
+.dot{display:inline-block;width:.8cqw;height:.8cqw;border-radius:50%;background:var(--acc);margin-right:.4cqw;box-shadow:0 0 1cqw var(--acc)}
+.tile{border-radius:.7cqw;background:linear-gradient(150deg,#3a2a1e,#1c1510);border:1px solid #3a3027;position:relative;aspect-ratio:4/5}
+.tile.k{background:linear-gradient(150deg,#e9dcc8,#b89772)}
+.tile.g{background:linear-gradient(150deg,#26331a,#141a0f)}
+.badge{position:absolute;left:.5cqw;top:.5cqw;background:#000;color:var(--acc);font:700 .9cqw "Geist Mono";padding:.25cqw .5cqw;border-radius:.4cqw}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:.8cqw}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:.8cqw}
+.inp{background:#0b0d10;border:1px solid #2f343b;border-radius:.8cqw;padding:1cqw 1.2cqw;font-size:1.3cqw;color:#fff}
+.inp::after{content:"";display:inline-block;width:.15cqw;height:1.4cqw;background:var(--acc);margin-left:.3cqw;vertical-align:middle}
+.lines div{height:.9cqw;background:#2a2f36;border-radius:.4cqw;margin:.6cqw 0}
+.pill{display:inline-block;font:600 1.05cqw Geist;padding:.45cqw .9cqw;border-radius:99px;background:#1c2026;border:1px solid #333941;color:#e6e8eb}
+.pill.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:1.2cqw;height:15cqw}
+.bars div{width:4.2cqw;border-radius:.6cqw .6cqw 0 0;position:relative}
+.bars .lo{background:var(--red);opacity:.55}.bars .hi{background:var(--acc)}
+.bars span{position:absolute;top:-2.2cqw;left:50%;transform:translateX(-50%);font:700 1.1cqw "Geist Mono";white-space:nowrap}
+.phone{width:13cqw;aspect-ratio:9/19;border-radius:2cqw;background:#0c0d10;border:.35cqw solid #2c3036;padding:1cqw;display:flex;flex-direction:column;gap:.7cqw;font-size:.95cqw}
+.msg{background:#1d2127;border-radius:.8cqw;padding:.6cqw .8cqw;color:#dfe2e6}
+.msg.me{background:#2b5278;color:#fff;align-self:flex-end}
+.msg.ok{background:#16200b;border:1px solid #3d5a12;color:var(--acc)}
+@media (max-width:860px){.beat{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}dl{grid-template-columns:84px 1fr}}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pick figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#15181c}
+.pick figcaption{padding:12px 14px;font-size:14px}
+@media (max-width:700px){.pick{grid-template-columns:1fr}}
+.q{counter-reset:q}
+.q li{margin:10px 0}
+footer{padding:30px 0 60px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kicker">For review · v1 · 29 Nov 2026</div>
+  <h1>Headcount AI demo film, <em>screenplay and storyboard</em></h1>
+  <p class="lead">A sales walkthrough for the landing page header, in a Screen Studio style: the real dashboard on a wallpaper with smooth zooms, an AI presenter in the bottom right, jump cuts to motion graphics where a screen cannot explain it, and white subtitles on a black strip at the bottom. One main use case shown end to end, then the results of three more, then why it is easy, free and supported.</p>
+  <div class="facts">
+    <span class="chip">1 min 57 s</span><span class="chip">16:9, 1920 x 1080</span><span class="chip">about 285 words of voice</span><span class="chip">16 beats</span><span class="chip">plus a 12 s muted hero loop</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section id="look">
+  <div class="kicker">The look</div>
+  <h2>Every frame follows one layout</h2>
+  <div class="grid2">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Northbound HQ · Mission Control</s></div>
+        <div class="scr">
+          <div class="inp">Beat my competitors' ads this month</div>
+          <div class="row" style="margin-top:1.6cqw">
+            <div class="ag"><b>Competitor Watch</b><span class="dot"></span>reading 3 ad libraries</div>
+            <div class="ag"><b>Angle Miner</b><span class="dot"></span>412 reviews read</div>
+            <div class="ag"><b>Static Ad Factory</b>waiting</div>
+          </div>
+          <div class="lines" style="margin-top:1.4cqw;width:70%"><div></div><div style="width:85%"></div><div style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Competitor Watch pulls every ad they run and flags the winners.</div>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><b>Wallpaper:</b> near-black with soft lime and blue glows (the landing page colours), light film grain.</li>
+        <li><b>Window:</b> the real dashboard in a rounded window with a deep shadow. Screen Studio style auto zooms of 1.4 to 2.2 times into each click, spring easing, motion blur on fast moves, a larger smoothed cursor with a lime click ripple.</li>
+        <li><b>Presenter:</b> AI-generated man in a rounded-square bubble, bottom right, always above the subtitle strip. He opens big and shrinks into the bubble, and comes back big for the close.</li>
+        <li><b>Subtitles:</b> full-width black strip at the very bottom, white Geist semibold, one or two short lines per phrase, timed to the voice.</li>
+        <li><b>Motion graphics:</b> full-frame jump cuts of 2 to 4 s with kinetic type, 3D cards, counters and charts, cut on the music beat. Lime as the accent, never everywhere.</li>
+        <li><b>Callouts:</b> lime pills with short labels during zooms, so a viewer knows what each part means.</li>
+        <li><b>Sound:</b> modern electronic bed at about 120 BPM, kept low under the voice, UI ticks and whooshes on cuts, mastered to -14 LUFS.</li>
+        <li><b>Honesty:</b> every screen is the real product. A small "Demo data" tag shows while we use the fictional brand.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="kicker">Structure</div>
+  <h2>Hook, the main demo, three more results, then why it is easy</h2>
+  <div class="tl" aria-label="Timeline">
+    <div class="a" style="flex:7">Hook</div><div class="b" style="flex:14">Claude, ChatGPT, cloud</div><div class="c" style="flex:46">Main demo: competitor ads to scaled winners</div><div class="d" style="flex:24">Leads, AI search, social</div><div class="e" style="flex:26">Control, value, help, close</div>
+  </div>
+  <div class="tlk"><span style="--c:var(--acc)">0:00 to 0:07</span><span style="--c:#9bd02a">0:07 to 0:21</span><span style="--c:var(--blue)">0:21 to 1:07</span><span style="--c:var(--gold)">1:07 to 1:31</span><span style="--c:#b9a6ff">1:31 to 1:57</span></div>
+  <p class="mute small" style="margin-top:12px">Order follows your brief: the Claude and ChatGPT moment comes first, then the "put them on the cloud, 24/7, free" point, then the main demo running on that cloud farm, because the daily autopilot is what the cloud makes possible.</p>
+</section>
+
+<section id="presenter">
+  <div class="kicker">Pick the presenter</div>
+  <h2>Three candidates, pick one</h2>
+  <p class="mute">Made with GPT Image 2. The one you pick is animated with HeyGen (Avatar IV), lip synced to the final voice, so he talks and moves naturally. If you would rather use one of HeyGen's own stock presenters from your HeyGen account, say so. I will also send 3 voice samples to pick from. My pick: <b>C</b>, the lime light matches the brand. The frames below use C.</p>
+  <div class="pick">
+    <figure><img src="assets/presenter-a.jpg" alt="Presenter A"><figcaption><b>A.</b> Early 30s, brown hair, light stubble, navy sweater, warm home studio.</figcaption></figure>
+    <figure><img src="assets/presenter-b.jpg" alt="Presenter B"><figcaption><b>B.</b> About 35, glasses, grey hoodie, calm minimalist office.</figcaption></figure>
+    <figure><img src="assets/presenter-c.jpg" alt="Presenter C"><figcaption><b>C.</b> Around 30, short beard, olive overshirt, creator studio with a lime accent light.</figcaption></figure>
+  </div>
+</section>
+
+<section id="storyboard">
+  <div class="kicker">Storyboard and script</div>
+  <h2>16 beats</h2>
+
+  <!-- B1 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg" style="align-items:flex-end;padding-right:8%">
+        <div class="big">42 <span class="serif lime" style="font-size:6cqw">AI marketers</span></div>
+        <div class="grid6" style="width:44%"><div class="tile"><span class="badge">94 days</span></div><div class="tile k"></div><div class="tile g"><span class="badge">3.4x</span></div><div class="tile k"></div><div class="tile"></div><div class="tile g"></div></div>
+      </div>
+      <div class="avatar big" data-av>AI</div>
+      <div class="strip">Meet 42 AI marketers who find the ads already winning in your market</div>
+    </div>
+    <div>
+      <div class="tc">B1 · 0:00 to 0:07 · Hook</div>
+      <h3>Cold open: the promise in one breath</h3>
+      <div class="vo"><b>VOICE</b>Meet 42 AI marketers who find the ads already winning in your market, make better ones, and scale them.</div>
+      <dl>
+        <dt>Picture</dt><dd>Black, then "42" slams in and counts up through agent names. A wall of ad tiles flies in on 3D cards; two flip to show "Running 94 days" and "3.4x ROAS" chips. Presenter big on the left, talking.</dd>
+        <dt>Move</dt><dd>On "scale them" the presenter shrinks into the bottom-right bubble while the dashboard window flies in from depth.</dd>
+        <dt>Sound</dt><dd>Hard hit on "42", riser into the window.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B2 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="win" style="background:var(--claude)"><div class="bar"><i></i><i></i><i></i><s>Claude</s></div>
+        <div class="scr">
+          <div style="display:flex;justify-content:flex-end"><div class="msg me" style="font-size:1.25cqw">Find my competitors' winning ads</div></div>
+          <div style="margin-top:1.4cqw;color:var(--claude-ac);font-weight:600">● competitor-watch</div>
+          <div class="lines" style="width:80%"><div></div><div style="width:90%"></div><div style="width:55%;background:var(--claude-ac)"></div></div>
+        </div>
+      </div>
+      <div class="zoom" style="left:10%;top:36%;width:56%;height:26%"></div>
+      <span class="callout" style="left:12%;top:30%">Streams as it thinks</span>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">They work right inside Claude and ChatGPT.</div>
+    </div>
+    <div>
+      <div class="tc">B2 · 0:07 to 0:13 · Claude and ChatGPT</div>
+      <h3>Where most buyers start</h3>
+      <div class="vo"><b>VOICE</b>They work right inside Claude and ChatGPT. Just ask, and they get to work.</div>
+      <dl>
+        <dt>Picture</dt><dd>Claude Desktop with the Headcount plugin. Typed ask, the competitor-watch skill starts, the answer streams fast. A 1 s flash of the same in ChatGPT.</dd>
+        <dt>Zoom</dt><dd>Into the streaming answer.</dd>
+        <dt>Real</dt><dd>Real Claude and ChatGPT screens with our plugin.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B3 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg">
+        <div class="big" style="font-size:7cqw">24/7 <span class="serif lime" style="font-size:5cqw">on your free cloud</span></div>
+        <div class="row" style="gap:1.4cqw"><span class="pill">1 · Make a free Cloudflare token</span><span class="pill">2 · Paste and deploy</span><span class="pill acc">3 · Open your farm</span></div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Put them on your own Cloudflare in three steps. Completely free.</div>
+    </div>
+    <div>
+      <div class="tc">B3 · 0:13 to 0:21 · Cloud, 24/7, free</div>
+      <h3>The upgrade from chat to always-on</h3>
+      <div class="vo"><b>VOICE</b>Want them on 24/7, even while you sleep? Put them on your own Cloudflare in three steps. Completely free.</div>
+      <dl>
+        <dt>Picture</dt><dd>Motion graphic: a day to night sky sweep with "24/7", then the 3 steps as chips. Jump to the real Guides page: paste token, Deploy, a progress bar, "Your farm is live", the farm opens.</dd>
+        <dt>Real</dt><dd>Real deploy screens (token hidden).</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B4 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Northbound HQ · Mission Control</s></div>
+        <div class="scr">
+          <div class="inp">Beat my competitors' ads this month</div>
+          <div class="grid5" style="margin-top:1.6cqw">
+            <div class="ag"><b>Competitor Watch</b><span class="dot"></span>working</div>
+            <div class="ag"><b>Angle Miner</b><span class="dot"></span>working</div>
+            <div class="ag"><b>Static Ad Factory</b>next</div>
+            <div class="ag"><b>ROAS Autopilot</b>next</div>
+            <div class="ag"><b>Winner Remixer</b>next</div>
+          </div>
+        </div>
+      </div>
+      <div class="zoom" style="left:9.5%;top:27.5%;width:81%;height:11.5%"></div>
+      <span class="callout" style="left:10%;top:41%">Each card is one agent doing one job</span>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">This is my farm. I give it one goal: beat my competitors' ads.</div>
+    </div>
+    <div>
+      <div class="tc">B4 · 0:21 to 0:27 · Main demo starts</div>
+      <h3>One goal, a whole team lights up</h3>
+      <div class="vo"><b>VOICE</b>This is my farm. I give it one goal: beat my competitors' ads.</div>
+      <dl>
+        <dt>Picture</dt><dd>Mission Control for the demo brand Northbound Coffee. The goal is typed, the plan streams in, 5 agent cards light up with live progress lines.</dd>
+        <dt>Zoom</dt><dd>Pull out to show the team, then in on the cards.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B5 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Competitor Watch · ads running now</s></div>
+        <div class="scr">
+          <div class="row" style="margin-bottom:1.2cqw"><span class="pill">Peakroast · 38 ads</span><span class="pill">Daybreak Beans · 21 ads</span><span class="pill acc">Sorted by days running</span></div>
+          <div class="grid6"><div class="tile"><span class="badge">94 days</span></div><div class="tile k"><span class="badge">81 days</span></div><div class="tile g"><span class="badge">67 days</span></div><div class="tile"><span class="badge">12 days</span></div><div class="tile k"><span class="badge">6 days</span></div><div class="tile g"><span class="badge">3 days</span></div></div>
+        </div>
+      </div>
+      <div class="zoom" style="left:9.5%;top:27%;width:40%;height:44%"></div>
+      <span class="callout" style="left:11%;top:73%">Still running after 60 days = it pays</span>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Competitor Watch pulls every ad they run and flags the winners.</div>
+    </div>
+    <div>
+      <div class="tc">B5 · 0:27 to 0:35 · Find the winners</div>
+      <h3>Competitor ads, ranked by how long they run</h3>
+      <div class="vo"><b>VOICE</b>Competitor Watch pulls every ad they run and flags the winners: the ones still live after 60 days.</div>
+      <dl>
+        <dt>Picture</dt><dd>Grid of competitor ads with "days running" badges. Jump cut, 2 s: a timeline bar where weak ads drop off and the long runners keep going, "60 days".</dd>
+        <dt>Data</dt><dd>Fictional competitors and ads, so no real brand's ads appear.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B6 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Static Ad Factory · 12 ads, 3 sizes</s></div>
+        <div class="scr" style="display:grid;grid-template-columns:1fr 1.3fr;gap:1.6cqw">
+          <div>
+            <div class="msg" style="margin-bottom:.8cqw">"Tastes like my café, costs like home" <span class="mute">· 41 reviews</span></div>
+            <div class="msg" style="margin-bottom:.8cqw">"Never runs out, it just shows up" <span class="mute">· 27 reviews</span></div>
+            <div class="msg">"Finally decaf that tastes real" <span class="mute">· 19 reviews</span></div>
+          </div>
+          <div class="grid5" style="grid-template-columns:repeat(4,1fr)"><div class="tile k"></div><div class="tile"></div><div class="tile k"></div><div class="tile g"></div><div class="tile"></div><div class="tile k"></div><div class="tile g"></div><div class="tile"></div></div>
+        </div>
+      </div>
+      <span class="callout" style="left:56%;top:22%">Your real photos and text</span>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Static Ad Factory rebuilds them for my brand, with my own product photos.</div>
+    </div>
+    <div>
+      <div class="tc">B6 · 0:35 to 0:44 · Clone them better</div>
+      <h3>Why they win, then our versions</h3>
+      <div class="vo"><b>VOICE</b>Angle Miner learns why they work from real reviews. Static Ad Factory rebuilds them for my brand, with my own product photos.</div>
+      <dl>
+        <dt>Picture</dt><dd>Angle Miner's quotes stream in with review counts. The ad grid fills tile by tile, in 1:1, 4:5 and 9:16, made in the open dashboard tab.</dd>
+        <dt>Zoom</dt><dd>Into one finished ad: product photo, headline, offer.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B7 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Approvals</s></div>
+        <div class="scr">
+          <div class="card" style="padding:1.4cqw;border-radius:1cqw;background:#13161a">
+            <div style="font-weight:700;font-size:1.5cqw;color:#fff">Launch "Morning Ritual" test on Meta</div>
+            <div class="mute" style="margin:.4cqw 0 1cqw">3 ad sets · 9 ads · $30 a day · created paused</div>
+            <div class="grid6" style="width:60%"><div class="tile k"></div><div class="tile"></div><div class="tile g"></div><div class="tile k"></div><div class="tile"></div><div class="tile g"></div></div>
+            <div class="row" style="margin-top:1.2cqw"><span class="pill acc">Approve</span><span class="pill">Reject</span><span class="pill">Ask me first: on</span></div>
+          </div>
+        </div>
+      </div>
+      <span class="callout" style="left:10%;top:76%">Nothing spends without your yes</span>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Nothing spends without my yes. Meta connects with one sign-in.</div>
+    </div>
+    <div>
+      <div class="tc">B7 · 0:44 to 0:52 · Launch with approval</div>
+      <h3>The trust moment, plus what connectors are</h3>
+      <div class="vo"><b>VOICE</b>Nothing spends without my yes. Meta connects with one sign-in. I approve, and the campaign goes live.</div>
+      <dl>
+        <dt>Picture</dt><dd>Approval card with the real ad previews, budget and "created paused". Jump cut, 2 s: connector logos orbit one "Sign in" button: Meta Ads, Gmail, Sheets, Slack, Calendly. "Sign in once. No code." Back: cursor clicks Approve, toast "Campaign live on Meta".</dd>
+        <dt>Data</dt><dd>Meta runs against a demo ad account, so no real money or account is touched.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B8 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="mg">
+        <div class="mute" style="font:600 1.6cqw Geist">Every morning, 9:00</div>
+        <div class="bars"><div class="lo" style="height:30%"><span style="color:var(--red)">0.6x · cut</span></div><div class="lo" style="height:42%"><span style="color:var(--red)">0.9x · cut</span></div><div class="hi" style="height:70%"><span class="lime">2.8x</span></div><div class="hi" style="height:100%"><span class="lime">3.4x · +20%</span></div></div>
+        <span class="pill">Daily cap $50 · your limit</span>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">It cuts the losers and scales the winners, inside the limits I set.</div>
+    </div>
+    <div>
+      <div class="tc">B8 · 0:52 to 1:00 · Daily autopilot</div>
+      <h3>What happens every day without you</h3>
+      <div class="vo"><b>VOICE</b>Every morning, ROAS Autopilot checks the numbers. It cuts the losers and scales the winners, inside the limits I set.</div>
+      <dl>
+        <dt>Picture</dt><dd>Motion graphic: sunrise clock to 9:00, ad bars rise, losers turn red and drop, winners grow with "+20%", the budget cap stays visible. Then the real run log line: "ROAS Autopilot: paused 3 ads, raised 2 ad sets by 20%".</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B9 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg">
+        <div class="row" style="gap:1.6cqw;font:800 3.4cqw Geist"><span>Find</span><span class="lime">→</span><span>Clone</span><span class="lime">→</span><span>Launch</span><span class="lime">→</span><span>Scale</span></div>
+        <div class="grid6" style="width:46%"><div class="tile g"><span class="badge">winner</span></div><div class="tile k"></div><div class="tile k"></div><div class="tile k"></div><div class="tile k"></div><div class="tile k"></div></div>
+        <div class="serif lime" style="font-size:3cqw">on repeat</div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Find, clone, launch, scale. On repeat.</div>
+    </div>
+    <div>
+      <div class="tc">B9 · 1:00 to 1:07 · Scale and refresh</div>
+      <h3>The loop closes</h3>
+      <div class="vo"><b>VOICE</b>When a winner gets tired, Winner Remixer makes five fresh versions. Find, clone, launch, scale. On repeat.</div>
+      <dl>
+        <dt>Picture</dt><dd>The winning ad splits into hook, angle and format layers, then fans out into 5 new versions. The four words land on beats and become a spinning loop ring.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B10 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Leads · Brightdesk</s></div>
+        <div class="scr" style="display:grid;grid-template-columns:1.4fr 1fr;gap:1.4cqw">
+          <div>
+            <div class="inp" style="font-size:1.1cqw;margin-bottom:1cqw">brightdesk.io</div>
+            <div class="msg" style="margin:.4cqw 0">Dana Ruiz · Founder · Loopwell · source ↗</div>
+            <div class="msg" style="margin:.4cqw 0">Sam Patel · Head of Growth · Kitebase · source ↗</div>
+            <div class="msg" style="margin:.4cqw 0">Lena Ford · Founder · Norra · source ↗</div>
+          </div>
+          <div>
+            <div class="msg" style="margin-bottom:.6cqw">"Sounds useful. How does pricing work?"</div>
+            <div class="msg me" style="margin-bottom:.6cqw">Answer + 3 times to talk</div>
+            <div class="msg ok">Booked · Tue 3:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">It answers every reply and follows up until they book a call.</div>
+    </div>
+    <div>
+      <div class="tc">B10 · 1:07 to 1:20 · Leads to booked calls</div>
+      <h3>Results only, fast cuts</h3>
+      <div class="vo"><b>VOICE</b>Same team, any business. Paste a website, and it finds the founders and heads of growth who fit. It writes openers, sends them from your Gmail, answers replies, and follows up until they book a call.</div>
+      <dl>
+        <dt>Picture</dt><dd>Paste a site, the leads table fills with names, roles and a source link for every detail. Gmail connects. Openers stream. A reply comes in, the reply agent answers with times, a calendar card says "Booked". Counter chips: found, emailed, replied, booked.</dd>
+        <dt>Data</dt><dd>Fictional people, so no real person's email is shown.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B11 -->
+  <div class="beat">
+    <div class="frame">
+      <span class="tag">Demo data</span>
+      <div class="mg">
+        <div class="mute" style="font:600 1.6cqw Geist">How often AI recommends Northbound</div>
+        <div class="big" style="font-size:7.5cqw">3 <span class="serif" style="font-size:4cqw">of 60 answers</span></div>
+        <div class="row"><span class="pill">ChatGPT</span><span class="pill">Perplexity</span><span class="pill">Gemini</span><span class="pill">Claude</span></div>
+        <span class="pill acc">14 pages AI cites instead of you · being worked</span>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">It checks how often ChatGPT and Perplexity recommend you.</div>
+    </div>
+    <div>
+      <div class="tc">B11 · 1:20 to 1:26 · AI search (AEO and GEO)</div>
+      <h3>Get recommended by AI</h3>
+      <div class="vo"><b>VOICE</b>It checks how often ChatGPT and Perplexity recommend you, then works the exact pages they cite.</div>
+      <dl>
+        <dt>Picture</dt><dd>The AI Visibility score with engine chips, then the list of pages AI cites instead, each with its action: pitch, comparison page, fix. A weekly tracking line starts.</dd>
+        <dt>Claim</dt><dd>We show the baseline and the plan, not a promised jump.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B12 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg">
+        <div class="row" style="gap:2cqw">
+          <div class="tile" style="width:16cqw;aspect-ratio:16/9;background:linear-gradient(150deg,#2b3240,#11141a)"><span class="badge">38 min</span></div>
+          <span class="lime" style="font:800 3cqw Geist">→</span>
+          <div class="grid5" style="width:30cqw"><div class="tile" style="aspect-ratio:9/16"></div><div class="tile k" style="aspect-ratio:9/16"></div><div class="tile g" style="aspect-ratio:9/16"></div><div class="tile" style="aspect-ratio:9/16"></div><div class="tile k" style="aspect-ratio:9/16"></div></div>
+        </div>
+        <div class="row"><span class="pill">Instagram</span><span class="pill">TikTok</span><span class="pill">YouTube Shorts</span><span class="pill">LinkedIn</span><span class="pill">X</span></div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">One video becomes ten captioned clips, scheduled across all your channels.</div>
+    </div>
+    <div>
+      <div class="tc">B12 · 1:26 to 1:31 · Organic social</div>
+      <h3>Content farming on autopilot</h3>
+      <div class="vo"><b>VOICE</b>And one video becomes ten captioned clips, scheduled across all your channels.</div>
+      <dl>
+        <dt>Picture</dt><dd>One long video splits into 10 vertical clips with burned captions, which drop onto a posting calendar across 5 channels.</dd>
+        <dt>Real</dt><dd>Real clip-repurposer output from a public video.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B13 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg" style="flex-direction:row;gap:2.2cqw">
+        <div class="phone"><div class="msg">Northbound HQ</div><div class="msg ok">Approve launch? 9 ads · $30 a day</div><div class="msg me">Approve</div></div>
+        <div class="phone" style="border-color:#2b5278"><div class="msg me">/status</div><div class="msg">3 agents working · 1 approval waiting</div><div class="msg">Telegram</div></div>
+        <div class="phone" style="border-color:#4a154b"><div class="msg me">/headcount approvals</div><div class="msg ok">Launch test · Approve</div><div class="msg">Slack</div></div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Approve from Telegram or Slack, or install it on your phone.</div>
+    </div>
+    <div>
+      <div class="tc">B13 · 1:31 to 1:41 · Control from anywhere, make it yours</div>
+      <h3>Phone app, Telegram, Slack, your brand</h3>
+      <div class="vo"><b>VOICE</b>Approve from Telegram or Slack, or install it on your phone. Paste your website, and the whole dashboard wears your brand.</div>
+      <dl>
+        <dt>Picture</dt><dd>Three quick screens: a phone notification "Approve launch?" on the installed app, a real Telegram chat with /status, a real Slack /headcount approvals card with an Approve button. Then the dashboard re-themes with a wipe: paste a site, logo and colours swap in.</dd>
+        <dt>New</dt><dd>Phone app, Slack and brand theme are being built now.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B14 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg">
+        <div class="row" style="flex-wrap:wrap;justify-content:center;width:76%"><span class="pill">Ahrefs Brand Radar</span><span class="pill">Intercom Fin</span><span class="pill">Minea</span><span class="pill">ZeroBounce</span><span class="pill">Predis.ai</span><span class="pill">Zapier</span><span class="pill">Syften</span><span class="pill">Opus Clip</span><span class="pill">Buffer</span><span class="pill">Visualping</span><span class="pill">Calendly</span><span class="pill">DigitalOcean</span></div>
+        <div class="big" style="font-size:6.5cqw">$350 <span class="serif lime" style="font-size:4cqw">a month of tools, built in</span></div>
+        <div class="mute" style="font:500 1cqw Geist">Typical use · list prices read 29 Nov 2026 · not affiliated</div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Free AI models, lead data and video tools come built in.</div>
+    </div>
+    <div>
+      <div class="tc">B14 · 1:41 to 1:48 · The free value</div>
+      <h3>Software they do not have to buy</h3>
+      <div class="vo"><b>VOICE</b>Free AI models, lead data and video tools come built in. Tools like these cost about $350 a month.</div>
+      <dl>
+        <dt>Picture</dt><dd>The 12 tools that do the same jobs stack up as plain names with their monthly prices, a counter runs to $350, then everything flips to "Built in". Small print: typical use, list prices read 29 Nov 2026, not affiliated.</dd>
+        <dt>Number</dt><dd>From a priced and sourced list (commerce/cloud/research/free-value.md): about $350 a month for typical use, at least $95 a month counting only the most conservative items. We say "cost", never "you save". Want the safer $95 line instead? Say so.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B15 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><s>Help</s></div>
+        <div class="scr" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.6cqw;align-items:start">
+          <div><div class="msg me" style="margin-bottom:.6cqw">[screenshot] Deploy says token is wrong</div><div class="msg">That token is a Global key. Make one from the "Edit Workers" template, here is the click.</div></div>
+          <div class="grid5" style="grid-template-columns:repeat(3,minmax(0,1fr));width:100%"><div class="tile g" style="aspect-ratio:16/9"></div><div class="tile" style="aspect-ratio:16/9"></div><div class="tile k" style="aspect-ratio:16/9"></div><div class="tile" style="aspect-ratio:16/9"></div><div class="tile g" style="aspect-ratio:16/9"></div><div class="tile" style="aspect-ratio:16/9"></div></div>
+        </div>
+      </div>
+      <div class="avatar" data-av>AI</div>
+      <div class="strip">Stuck? Ask the support chat, or watch a one-minute tutorial.</div>
+    </div>
+    <div>
+      <div class="tc">B15 · 1:48 to 1:52 · Help</div>
+      <h3>Support chat and tutorials</h3>
+      <div class="vo"><b>VOICE</b>Stuck? Ask the support chat, or watch a one-minute tutorial.</div>
+      <dl>
+        <dt>Picture</dt><dd>A screenshot is dropped into the support chat and the answer streams. Cut to the YouTube channel grid of one-minute tutorials.</dd>
+        <dt>Note</dt><dd>The tutorial grid is a placeholder until the 50 tutorials are made, then it shows the real channel.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- B16 -->
+  <div class="beat">
+    <div class="frame">
+      <div class="mg" style="align-items:flex-end;padding-right:8%">
+        <div class="big" style="font-size:5.5cqw">Hire your <span class="serif lime">AI team</span></div>
+        <span class="pill acc" style="font-size:1.6cqw">ecomagents.ai/headcount</span>
+      </div>
+      <div class="avatar big" data-av>AI</div>
+      <div class="strip">Your AI marketing team is ready. Hire them today.</div>
+    </div>
+    <div>
+      <div class="tc">B16 · 1:52 to 1:57 · Close</div>
+      <h3>Back to the presenter</h3>
+      <div class="vo"><b>VOICE</b>Your AI marketing team is ready. Hire them today.</div>
+      <dl>
+        <dt>Picture</dt><dd>The bubble grows back into a big presenter frame. End card with the line and the address, the agent grid pulsing behind.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="script">
+  <div class="kicker">Full voice script</div>
+  <h2>About 285 words, 1 min 57 s</h2>
+  <div class="card" style="font-size:17px;line-height:1.7">
+    <p>Meet 42 AI marketers who find the ads already winning in your market, make better ones, and scale them.</p>
+    <p>They work right inside Claude and ChatGPT. Just ask, and they get to work. Want them on 24/7, even while you sleep? Put them on your own Cloudflare in three steps. Completely free.</p>
+    <p>This is my farm. I give it one goal: beat my competitors' ads. Competitor Watch pulls every ad they run and flags the winners: the ones still live after 60 days. Angle Miner learns why they work from real reviews. Static Ad Factory rebuilds them for my brand, with my own product photos. Nothing spends without my yes. Meta connects with one sign-in. I approve, and the campaign goes live. Every morning, ROAS Autopilot checks the numbers. It cuts the losers and scales the winners, inside the limits I set. When a winner gets tired, Winner Remixer makes five fresh versions. Find, clone, launch, scale. On repeat.</p>
+    <p>Same team, any business. Paste a website, and it finds the founders and heads of growth who fit. It writes openers, sends them from your Gmail, answers replies, and follows up until they book a call. It checks how often ChatGPT and Perplexity recommend you, then works the exact pages they cite. And one video becomes ten captioned clips, scheduled across all your channels.</p>
+    <p>Approve from Telegram or Slack, or install it on your phone. Paste your website, and the whole dashboard wears your brand. Free AI models, lead data and video tools come built in. Tools like these cost about $350 a month. Stuck? Ask the support chat, or watch a one-minute tutorial.</p>
+    <p>Your AI marketing team is ready. Hire them today.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="kicker">How we film it</div>
+  <h2>Real product, demo world</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>The demo world</h3>
+      <ul class="clean">
+        <li><b>Main brand:</b> Northbound Coffee, a fictional coffee subscription. Its product photos are generated once and used as "my real photos".</li>
+        <li><b>Competitors:</b> Peakroast, Daybreak Beans and Copper Kettle, all fictional, with generated ads.</li>
+        <li><b>B2B example:</b> Brightdesk, a fictional help desk tool, finding fictional founders.</li>
+        <li><b>Why:</b> a public sales film must not show real brands' ads, real people's emails or your own sales numbers.</li>
+        <li><b>How:</b> a separate demo farm running the real code, with demo data behind the ad library, Meta results, lead sources and AI answers. Agents, streaming, approvals, Studio jobs and flows run for real.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What each screen needs</h3>
+      <table>
+        <tr><th>Piece</th><th>Status</th></tr>
+        <tr><td>Claude and ChatGPT plugin, cloud deploy, Mission Control, approvals, the 5 ad agents, leads and outreach, AI visibility, clip-repurposer, Telegram</td><td><span class="chip ok">Live now</span></td></tr>
+        <tr><td>Fast streaming answers</td><td><span class="chip build">Being built</span></td></tr>
+        <tr><td>Brand theme, phone app with notifications</td><td><span class="chip build">Being built</span></td></tr>
+        <tr><td>Slack</td><td><span class="chip build">Being built</span></td></tr>
+        <tr><td>Support chat with screenshot upload and limits</td><td><span class="chip build">Being built</span></td></tr>
+        <tr><td>50 one-minute tutorials</td><td><span class="chip build">Being planned</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="production">
+  <div class="kicker">After you approve</div>
+  <h2>Production plan</h2>
+  <div class="grid2">
+    <div class="card">
+      <ol class="clean">
+        <li>Lock the presenter and the voice (3 voice samples).</li>
+        <li>Build the demo farm and its data, finish the new features, record every screen at 2x sharpness in a headless browser.</li>
+        <li>Record real Telegram and Slack commands against the demo farm, showing only the bot chat.</li>
+        <li>Voice first, then the presenter lip synced to it, then picture cut to the voice.</li>
+        <li>Motion graphics and the Screen Studio look in HyperFrames, subtitles, music, mix.</li>
+        <li>QA: every frame checked for black frames and freezes, subtitle timing, -14 LUFS, phone and desktop playback.</li>
+        <li>First cut to you for review.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Deliverables</h3>
+      <ul class="clean">
+        <li>Master film, 16:9, 1920 x 1080, about 1 min 57 s, burned subtitles.</li>
+        <li>Hero loop: 12 s, muted, for the header. A "Watch the 2-minute demo" button opens the full film with sound.</li>
+        <li>Poster frame and a subtitle file.</li>
+      </ul>
+      <h3 style="margin-top:14px">Cost</h3>
+      <ul class="clean">
+        <li>Presenter video: about $6 to $10 (HeyGen Avatar IV, $0.05 a second, with retakes).</li>
+        <li>Voice, images for the demo brand and ads: under $5.</li>
+        <li>Presenter candidates on this page: $0.15, already spent.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="kicker">Your call</div>
+  <h2>Decisions I need</h2>
+  <ol class="q">
+    <li><b>Approve the script and storyboard,</b> or tell me what to change.</li>
+    <li><b>Pick presenter A, B or C.</b></li>
+    <li><b>Slack:</b> the film and the tests need a Slack workspace just for Headcount. I suggest a new free workspace "Headcount AI Demo". Should I create it with your Google sign-in, or will you?</li>
+    <li><b>Demo world:</b> fictional brand and example data with a small "Demo data" tag, as above. OK?</li>
+  </ol>
+  <p class="mute small">Also coming for review: the plan for the 50 one-minute tutorials, and the priced list behind the free value number.</p>
+</section>
+
+</main>
+<footer><div class="wrap">Headcount AI · demo film plan v1 · 29 Nov 2026</div></footer>
+<script>
+// Put the chosen presenter in every frame once candidates exist (A by default for the mock frames).
+(function(){var src='assets/presenter-c.jpg',img=new Image();img.onload=function(){document.querySelectorAll('[data-av]').forEach(function(el){el.textContent='';var i=new Image();i.src=src;i.alt='';el.appendChild(i)})};img.src=src})();
+</script>
+</body>
+</html>
