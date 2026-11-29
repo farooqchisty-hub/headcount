@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount AI demo film v2: new script</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#0f1114;--panel2:#15181c;--line:#23272d;--ink:#f4f2ec;--mute:#a3a7ad;--acc:#c6ff3d;--acc-ink:#0a0c06;--gold:#ffc65c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 22px;border-bottom:1px solid var(--line)}
+.k{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+h2{font-size:clamp(21px,3vw,28px);margin:0 0 12px}
+h3{font-size:18px;margin:4px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:"Geist Mono",monospace;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul{margin:0;padding-left:18px}li{margin:5px 0}
+.mute{color:var(--mute)}.small{font-size:13px}
+.tl{display:flex;height:42px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
+.tl div{display:flex;align-items:center;justify-content:center;font:500 11px "Geist Mono",monospace;color:var(--acc-ink);white-space:nowrap;overflow:hidden;border-right:1px solid rgba(0,0,0,.35);padding:0 4px}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.beat:first-of-type{border-top:0}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b0c0e;aspect-ratio:16/9;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .lab{position:absolute;left:10px;top:10px;font:500 11px "Geist Mono",monospace;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15);padding:4px 8px;border-radius:99px}
+.mg{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;height:100%;text-align:center;padding:16px;background:radial-gradient(60% 70% at 20% 15%,rgba(198,255,61,.14),transparent 60%),#0a0b0d}
+.mg b{font-size:clamp(22px,3.4vw,38px);letter-spacing:-.02em}
+.mg .serif{font-family:"Instrument Serif",serif;font-style:italic;color:var(--acc);font-weight:400}
+.tc{font:500 12px "Geist Mono",monospace;color:var(--acc)}
+.vo{background:var(--panel2);border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 10px 10px 0;font-size:16.5px;margin:0 0 12px}
+.vo i{display:block;font:500 11px "Geist Mono",monospace;font-style:normal;color:var(--mute);margin-bottom:4px;letter-spacing:.06em}
+dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14px}
+dt{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}dd{margin:0}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.voices .card{padding:14px}
+audio{width:100%;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;font-weight:500;text-transform:uppercase}
+@media (max-width:820px){.beat,.grid2{grid-template-columns:1fr}dl{grid-template-columns:80px 1fr}}
+footer{padding:28px 0 60px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k">For review · v2 · 30 Nov 2026</div>
+  <h1>Demo film v2: <em>a new script</em></h1>
+  <p class="lead">Rewritten after your review of v1. One story from purchase to results: what you get, where it runs, a walk through the dashboard and its connectors, one agent shown properly from start to finish, the rest of the team in one line each, the bonuses, then the offer. A calmer voice, about 2.2 words a second instead of 2.8.</p>
+  <div class="chips"><span class="chip">about 1 min 55 s</span><span class="chip">244 words</span><span class="chip">7 beats</span><span class="chip">same presenter, new voice</span></div>
+</div></header>
+<main class="wrap">
+
+<section>
+  <div class="k">What changed from v1</div>
+  <h2>Your notes, and the fix for each</h2>
+  <table>
+    <tr><th>Your note</th><th>v2</th></tr>
+    <tr><td>Script not coherent</td><td>One path a buyer follows: buy, open the dashboard, add the agents, tour the farm, run one agent, meet the rest, see the bonuses, take the offer. Each beat hands over to the next.</td></tr>
+    <tr><td>Voice rushed, change it</td><td>About 244 words instead of 285, and a calmer pace: about 2.2 words a second instead of 2.8. Five new voice samples below, pick one.</td></tr>
+    <tr><td>Too long on three agents</td><td>One agent, Static Ad Factory, shown properly from start to finish. Every other agent gets one line.</td></tr>
+    <tr><td>Missing the full features, connectors, bonuses, dashboard</td><td>A buyer dashboard beat (agents, 7 bonuses, guides, support chat) and a farm tour beat (brand, live agents, connectors by sign-in, approvals on phone, Slack and Telegram).</td></tr>
+    <tr><td>Glitches</td><td>No more live screen video, which dropped and delayed frames. Each real screen is captured as a sharp still at every state, then animated in the edit: camera moves, cursor, clicks, text typing and streaming. Every frame gets checked for jumps.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="k">Pick a voice</div>
+  <h2>Same lines, five voices</h2>
+  <p class="mute">The opening lines of v2, read at the new pace.</p>
+  <div class="voices">
+    <div class="card"><b>1. Paul</b> <span class="mute small">ElevenLabs, the voice you liked on the ViralFrames and Headcount reels</span><audio controls preload="none" src="assets/sample-eleven-Paul.mp3"></audio></div>
+    <div class="card"><b>2. Algieba</b> <span class="mute small">Google, used on the Brevo film</span><audio controls preload="none" src="assets/sample-gemini-Algieba.mp3"></audio></div>
+    <div class="card"><b>3. Charon</b> <span class="mute small">Google, clear and informative</span><audio controls preload="none" src="assets/sample-gemini-Charon.mp3"></audio></div>
+    <div class="card"><b>4. Orus</b> <span class="mute small">Google, firm and warm</span><audio controls preload="none" src="assets/sample-gemini-Orus.mp3"></audio></div>
+    <div class="card"><b>5. Drew</b> <span class="mute small">ElevenLabs, calm and rounded</span><audio controls preload="none" src="assets/sample-eleven-Drew.mp3"></audio></div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Structure</div>
+  <h2>7 beats</h2>
+  <div class="tl">
+    <div style="flex:9;background:var(--acc)">Hook</div><div style="flex:12;background:#9bd02a">Your dashboard</div><div style="flex:12;background:#6ea8ff">Claude, ChatGPT, cloud</div><div style="flex:19;background:#ffc65c">Farm tour</div><div style="flex:29;background:#b9a6ff">One agent, start to finish</div><div style="flex:17;background:#ff9f7a">The other 41</div><div style="flex:12;background:var(--acc)">Value and offer</div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Script and storyboard</div>
+  <h2>Beat by beat</h2>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><img src="assets/presenter-c.jpg" alt="" style="width:30%;border-radius:18%;aspect-ratio:1;object-fit:cover"><b>42 AI marketers <span class="serif">one payment</span></b></div></div>
+    <div>
+      <div class="tc">1 · 0:00 to 0:09 · Hook</div><h3>The problem, the promise, the invitation</h3>
+      <div class="vo"><i>VOICE</i>Hiring a marketing team costs thousands a month. Headcount AI gives you 42 AI marketers for one payment. Let me show you around.</div>
+      <dl><dt>Picture</dt><dd>The presenter, big. A salary bill stacks up and is crossed out, then "42 AI marketers" with the 10 departments as chips: ads, content, SEO, sales, social, email, creators, AI search, insights, core. On "show you around" he shrinks into the bubble and the dashboard flies in.</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>Your dashboard</b><span class="mute">My products · 7 bonuses · Guides · Help chat</span></div><span class="lab">account dashboard, real</span></div>
+    <div>
+      <div class="tc">2 · 0:09 to 0:21 · What you get</div><h3>The buyer dashboard</h3>
+      <div class="vo"><i>VOICE</i>Everything you buy lives in your dashboard: all 42 agents, seven bonuses like the Hook Vault and Swipe File, setup guides, and a support chat.</div>
+      <dl><dt>Picture</dt><dd>The real account dashboard. My products with the download, then the Bonuses tab: the 7 bonus cards land one by one (Ad Format Swipe File, Ad Account Rulebook, Hook Vault, Outreach Template Pack, DM Scripts, Motion Template Kit, Company Brain written for you). Guides tab. The Help bubble opens and answers a question.</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B03-deploy.jpg" alt="Cloud deploy"><span class="lab">Claude replica, then real deploy</span></div>
+    <div>
+      <div class="tc">3 · 0:21 to 0:32 · Where they run</div><h3>Claude or ChatGPT, or your own cloud</h3>
+      <div class="vo"><i>VOICE</i>Add them to Claude or ChatGPT with one file. Or put them on your own free cloud, so they work around the clock, even while you sleep.</div>
+      <dl><dt>Picture</dt><dd>Claude: upload the plugin, "Headcount AI, 42 skills". A flash of ChatGPT. Then the Cloudflare guide: paste, Deploy, "Your farm is live", and day turns to night behind it.</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B13-theme.jpg" alt="Farm in your brand"><span class="lab">farm, real</span></div>
+    <div>
+      <div class="tc">4 · 0:32 to 0:51 · The farm tour</div><h3>Brand, live agents, connectors, approvals anywhere</h3>
+      <div class="vo"><i>VOICE</i>This is your agent farm, in your own brand. Every department, every agent, working live. Connect your tools by signing in: Gmail, Meta Ads, Shopify, Sheets and more. Nothing goes out without your yes. Approve here, on your phone, or in Slack.</div>
+      <dl><dt>Picture</dt><dd>The dashboard repaints in the brand's colours and logo. Mission Control: departments, agents with live progress lines streaming. The Tools page: connector tiles, Meta Ads gets "Sign in", then a green tick. An approval card, Approve. A quick split: the phone app notification and the Slack card with its Approve button.</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B06-factory.jpg" alt="Static Ad Factory"><span class="lab">farm, real</span></div>
+    <div>
+      <div class="tc">5 · 0:51 to 1:20 · One agent, start to finish</div><h3>Static Ad Factory</h3>
+      <div class="vo"><i>VOICE</i>Let's put one agent to work: Static Ad Factory. I give it my website and a competitor ad that has run for months. It learns my brand, works out why that ad wins, and writes fresh angles. Then it designs twenty ads with my real product photos, in every size, and checks each one. I approve, and they wait in Meta, paused, until I launch.</div>
+      <dl><dt>Picture</dt><dd>The agent's page: what it does and the tools it uses. The ask is typed with the website and the competitor ad attached. The plan streams. Steps tick: brand read, why the ad wins, angles. Ads appear one by one in 1:1, 4:5 and 9:16 with "checked" badges, the grid fills to 20. The approval card "Upload 20 ads to Meta, paused", Approve, then "20 ads paused in Meta".</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B10-replies.jpg" alt="Leads to booked call"><span class="lab">montage, real results</span></div>
+    <div>
+      <div class="tc">6 · 1:20 to 1:38 · The other 41</div><h3>One line each</h3>
+      <div class="vo"><i>VOICE</i>That's one agent out of 42. ROAS Autopilot tunes your ads every morning. Lead agents find decision makers and follow up until they book a call. Clip Repurposer turns one video into ten. AI Visibility tracks how often ChatGPT recommends you.</div>
+      <dl><dt>Picture</dt><dd>A fast, clean montage, one real result per line: the morning run log (paused 3, raised 2 by 20%), a reply answered and "Booked, Tue 1 Dec, 3:00 PM", ten captioned clips, the "3 of 60 answers" score. Then the full agent grid pulses: 42.</dd></dl>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>$350 <span class="serif">a month of tools, built in</span></b><span class="mute">Pay once · no monthly fee</span></div></div>
+    <div>
+      <div class="tc">7 · 1:38 to 1:55 · Value and offer</div><h3>Close</h3>
+      <div class="vo"><i>VOICE</i>Free AI models and tools come built in, worth about 350 dollars a month. Pay once, no monthly fee. Hire your AI marketing team today.</div>
+      <dl><dt>Picture</dt><dd>The tools it covers stack up to $350 a month and flip to "built in". "Pay once" stamps in. The presenter grows back big for the last line, then the end card with the address.</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="k">How it gets made, without glitches</div>
+  <div class="grid2">
+    <div class="card"><h3>Screens</h3><ul>
+      <li>Every product screen is the real product, captured as a sharp still at each state on the demo farm and the account dashboard, with the fictional brand.</li>
+      <li>Movement is made in the edit: camera, cursor path and clicks, typing, streaming text, cards landing. That gives smooth 30 frames a second with no dropped or late frames.</li>
+      <li>Every second gets checked frame by frame for jumps, and nothing sits under the presenter bubble.</li>
+    </ul></div>
+    <div class="card"><h3>Order</h3><ul>
+      <li>You approve this script and pick a voice.</li>
+      <li>Then the voice, the presenter lip sync, the stills, the edit and the full QA, then the cut to you.</li>
+      <li>Motion graphics from v1 that work get reused: the hook, the 24/7 sky and the value stack.</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Headcount AI · demo film v2 script · 30 Nov 2026 · <a href="../">v1 storyboard</a></div></footer>
+</body>
+</html>
