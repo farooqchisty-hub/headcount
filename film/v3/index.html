@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount AI demo film v3: script and screenplay</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#0f1114;--panel2:#15181c;--line:#23272d;--ink:#f4f2ec;--mute:#a3a7ad;--acc:#c6ff3d;--acc-ink:#0a0c06;--gold:#ffc65c;--blue:#6ea8ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 22px;border-bottom:1px solid var(--line)}
+.k{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(28px,4.6vw,48px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+h2{font-size:clamp(21px,3vw,28px);margin:0 0 12px}
+h3{font-size:18px;margin:4px 0 8px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;max-width:860px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:"Geist Mono",monospace;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul{margin:0;padding-left:18px}li{margin:5px 0}
+.mute{color:var(--mute)}.small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;font-weight:500;text-transform:uppercase}
+.tl{display:flex;height:42px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
+.tl div{display:flex;align-items:center;justify-content:center;font:500 11px "Geist Mono",monospace;color:var(--acc-ink);white-space:nowrap;overflow:hidden;border-right:1px solid rgba(0,0,0,.35);padding:0 4px}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:24px 0;border-top:1px solid var(--line)}
+.beat:first-of-type{border-top:0}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b0c0e;aspect-ratio:16/9;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .lab{position:absolute;left:10px;top:10px;font:500 11px "Geist Mono",monospace;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15);padding:4px 8px;border-radius:99px}
+.mg{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;height:100%;text-align:center;padding:18px;background:radial-gradient(60% 70% at 20% 15%,rgba(198,255,61,.16),transparent 60%),radial-gradient(50% 60% at 85% 85%,rgba(110,168,255,.16),transparent 60%),#0a0b0d}
+.mg b{font-size:clamp(20px,3vw,34px);letter-spacing:-.02em}
+.mg .serif{font-family:"Instrument Serif",serif;font-style:italic;color:var(--acc);font-weight:400}
+.tc{font:500 12px "Geist Mono",monospace;color:var(--acc)}
+.vo{background:var(--panel2);border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 10px 10px 0;font-size:16.5px;margin:0 0 12px}
+.vo i{display:block;font:500 11px "Geist Mono",monospace;font-style:normal;color:var(--mute);margin-bottom:4px;letter-spacing:.06em}
+.sync{font-size:13.5px;margin:8px 0 0;padding-left:0;list-style:none}
+.sync li{padding:5px 0 5px 12px;border-left:2px solid #3d5a12;margin:0 0 4px}
+.sync b{color:var(--acc);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14px}
+dt{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}dd{margin:0}
+.img{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.img img{width:100%;display:block}
+@media (max-width:860px){.beat,.grid2{grid-template-columns:1fr}dl{grid-template-columns:80px 1fr}}
+footer{padding:28px 0 60px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k">For review · v3 · 30 Nov 2026</div>
+  <h1>Demo film v3: <em>sell it and walk them through it</em></h1>
+  <p class="lead">Rewritten from your notes. Every line either sells or shows. The longest part is a guided tour of the cloud dashboard, sidebar item by sidebar item, with the camera on exactly what the voice names. One agent gets a proper close-up, with ads built from your Winning Statics templates. The flagship flow is Lead Generator and Closer. The film ends on the tutorials and "See you inside the product."</p>
+  <div class="chips"><span class="chip">about 2 min 30 s</span><span class="chip">about 335 words, Paul, calm pace</span><span class="chip">8 beats, 6 of them inside the product</span><span class="chip">catchy music under the voice</span></div>
+</div></header>
+<main class="wrap">
+
+<section>
+  <div class="k">Your notes on v2</div>
+  <h2>Each note, and what v3 does</h2>
+  <table>
+    <tr><th>Your note</th><th>v3</th></tr>
+    <tr><td>The approval moment broke: "nothing goes out", a pause, then "yes"</td><td>One sentence that runs straight through: "Anything that sends, posts or spends waits in Approvals until you say yes." The click on Approve lands exactly on "yes", then Slack, Telegram and the phone follow in the same breath.</td></tr>
+    <tr><td>No real walk through the cloud dashboard, the connectors and the sidebar</td><td>A 55 s tour, one sidebar item per sentence: Overview, Agents, Tools (connectors), Flows, Approvals, Studio, Schedules, Settings and brand. The sidebar item lights up before the page opens, so viewers learn where things live.</td></tr>
+    <tr><td>Too short at 1:49</td><td>About 2:30, with the extra time spent inside the product.</td></tr>
+    <tr><td>The script doesn't sell</td><td>Every beat ends on a benefit: no salaries, works while you sleep, no code, nothing spends without you, premium ads, free AI. It opens on a cost problem, then the offer, then the proof.</td></tr>
+    <tr><td>The static ads looked bland and placeholder</td><td>Static Ad Factory now builds from your Winning Statics template library (being built into the product now). The ads must reach the quality bar shown below.</td></tr>
+    <tr><td>Voice and screen out of sync, edges cut off, no proper zoom in and out</td><td>Each line has sync points: the word, then what happens on screen in the same frame. Every zoom keeps the focused element whole, with at least 6% margin. Zoom in to show, zoom out to move on, Screen Studio style.</td></tr>
+    <tr><td>The lead engine raced through many screens</td><td>One flow, one screen: the Lead Generator and Closer pipeline view. The camera stays on it and moves stage by stage with the voice.</td></tr>
+    <tr><td>Weak motion graphics</td><td>A new direction, below: 3D camera through the product, a living pipeline, a printed receipt for the value. A separate motion designer pass to a portfolio bar.</td></tr>
+    <tr><td>Free AI not sold as a big value</td><td>Its own beat: free AI models worth up to $100 a month, plus built-in tools worth about $350 a month, plus your own keys with a spend cap.</td></tr>
+    <tr><td>No mention of Slack and Telegram</td><td>Named in the approvals line, and shown on screen.</td></tr>
+    <tr><td>The flow example was basic</td><td>Lead Generator and Closer: finds buyers, emails them, answers every reply and books the calls. It is being built as a real one-click flow now.</td></tr>
+    <tr><td>A boring ending</td><td>"Pay once, and the whole team is yours. See you inside the product."</td></tr>
+    <tr><td>Show the YouTube tutorials</td><td>A few seconds on the channel with its category playlists (uploading now).</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="k">Structure</div>
+  <h2>8 beats, about 2:30</h2>
+  <div class="tl">
+    <div style="flex:11;background:var(--acc)">Hook</div><div style="flex:16;background:#9bd02a">What you get</div><div style="flex:11;background:var(--blue)">Free cloud</div><div style="flex:55;background:var(--gold)">Dashboard tour</div><div style="flex:23;background:#b9a6ff">One agent</div><div style="flex:14;background:#ff9f7a">Free AI value</div><div style="flex:8;background:#7ee0c8">Tutorials</div><div style="flex:7;background:var(--acc)">Close</div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Script and screenplay</div>
+  <h2>Line by line, with what the screen does</h2>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><img src="assets/presenter-c.jpg" alt="" style="width:28%;border-radius:18%;aspect-ratio:1;object-fit:cover"><b>$34,600 <span class="serif">a month</span></b><span class="mute">becomes</span><b>42 AI marketers, <span class="serif">one payment</span></b></div></div>
+    <div>
+      <div class="tc">1 · 0:00 to 0:11 · Hook</div><h3>The cost problem, then the offer</h3>
+      <div class="vo"><i>VOICE</i>A marketing team costs thousands every month. Headcount AI gives you forty-two AI marketers for one payment. Let me walk you through everything you get.</div>
+      <ul class="sync">
+        <li><b>"costs thousands"</b>: a payroll sheet prints in 3D, salary rows stack, the total counts up and turns red.</li>
+        <li><b>"forty-two AI marketers"</b>: the sheet shatters into 42 agent tiles that fly into a "42" and lock with a light sweep.</li>
+        <li><b>"one payment"</b>: a lime stamp lands. A hard hit on the beat.</li>
+        <li><b>"walk you through"</b>: the presenter shrinks into the bubble as the camera dives into the dashboard window.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B02b-all.jpg" alt=""><span class="lab">account dashboard, real</span></div>
+    <div>
+      <div class="tc">2 · 0:11 to 0:27 · What you get</div><h3>The buyer dashboard</h3>
+      <div class="vo"><i>VOICE</i>The moment you buy, your dashboard holds all forty-two agents, seven bonuses like the Hook Vault, setup guides, and a support chat that even reads your screenshots. Use them inside Claude or ChatGPT, even on the free plans.</div>
+      <ul class="sync">
+        <li><b>"all forty-two agents"</b>: zoom to the Headcount AI card and its Download button, fully framed.</li>
+        <li><b>"seven bonuses"</b>: zoom out; the 7 bonus cards land one by one in time with the words. <b>"Hook Vault"</b>: that card lifts and glows.</li>
+        <li><b>"setup guides"</b>: the Guides tab opens.</li>
+        <li><b>"reads your screenshots"</b>: the Help bubble opens, a screenshot drops in, and the answer streams.</li>
+        <li><b>"Claude or ChatGPT"</b>: a fast split of the Claude and ChatGPT replicas with the agents listed. <b>"free plans"</b>: a "Free plan" pill pops on each.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>24/7 <span class="serif">on your own free cloud</span></b><span class="mute">3 steps</span></div></div>
+    <div>
+      <div class="tc">3 · 0:27 to 0:38 · Your own free cloud</div><h3>Always on</h3>
+      <div class="vo"><i>VOICE</i>Or put the whole team on your own free cloud, where they work around the clock, even while you sleep. It takes three simple steps.</div>
+      <ul class="sync">
+        <li><b>"free cloud"</b>: the real Cloudflare guide, Deploy clicked, "Your farm is live".</li>
+        <li><b>"around the clock"</b>: day turns to night over the farm window, and the activity feed keeps ticking.</li>
+        <li><b>"three simple steps"</b>: 1, 2 and 3 chips land on the beat. Then the camera flies into the farm.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B04a.jpg" alt=""><span class="lab">farm Overview, real</span></div>
+    <div>
+      <div class="tc">4a · 0:39 to 0:45 · Tour: Overview</div><h3>Mission control</h3>
+      <div class="vo"><i>VOICE</i>This is your farm. Overview is mission control: every agent, every run, live.</div>
+      <ul class="sync">
+        <li><b>"Overview"</b>: the sidebar item lights up, then the page fills the frame.</li>
+        <li><b>"every agent, every run"</b>: a smooth zoom across the live run rows as they stream.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B04b.jpg" alt=""><span class="lab">farm Agents, real</span></div>
+    <div>
+      <div class="tc">4b · 0:45 to 0:51 · Tour: Agents</div><h3>Ten departments</h3>
+      <div class="vo"><i>VOICE</i>Agents sit in ten departments, from ads and content to SEO, sales and support.</div>
+      <ul class="sync">
+        <li><b>"Agents"</b>: the sidebar lights up. The department tabs ripple in time with "ads", "content", "SEO", "sales" and "support".</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B04d.jpg" alt=""><span class="lab">farm Tools, real</span></div>
+    <div>
+      <div class="tc">4c · 0:51 to 1:03 · Tour: Tools (connectors)</div><h3>Connect by signing in</h3>
+      <div class="vo"><i>VOICE</i>In Tools, you connect your accounts by signing in. Gmail, Meta Ads, Shopify, Google Sheets and more, with no code. Or send a screenshot, and it fills in the setup.</div>
+      <ul class="sync">
+        <li><b>"Tools"</b>: the sidebar lights up.</li>
+        <li><b>"Gmail, Meta Ads, Shopify, Google Sheets"</b>: each tile pulses as it is named.</li>
+        <li><b>"signing in"</b>: Meta Ads goes from Sign in to a green Connected.</li>
+        <li><b>"send a screenshot"</b>: a screenshot drops onto the page, and the setup fields fill themselves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>Lead Generator <span class="serif">and Closer</span></b><span class="mute">Find · Enrich · Write · Send · Reply · Book</span></div><span class="lab">new flow, being built</span></div>
+    <div>
+      <div class="tc">4d · 1:03 to 1:15 · Tour: Flows</div><h3>The flagship flow</h3>
+      <div class="vo"><i>VOICE</i>Flows are ready-made pipelines. Start Lead Generator and Closer, and it finds your buyers, emails them, answers every reply, and books the calls.</div>
+      <ul class="sync">
+        <li><b>"Flows"</b>: the sidebar lights up. <b>"Lead Generator and Closer"</b>: its card is clicked and its start sheet opens with a website filled in.</li>
+        <li>Then one screen, the flow's pipeline view, with the camera moving stage by stage:
+          <ul>
+            <li><b>"finds your buyers"</b>: Find, with the leads count ticking.</li>
+            <li><b>"emails them"</b>: Send.</li>
+            <li><b>"answers every reply"</b>: a reply quote and the answer.</li>
+            <li><b>"books the calls"</b>: Booked, Tue 1 Dec 3:00 PM.</li>
+          </ul>
+          No other screens.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B04e-approve.jpg" alt=""><span class="lab">Approvals, real, then phone, Slack, Telegram</span></div>
+    <div>
+      <div class="tc">4e · 1:15 to 1:26 · Tour: live, Approvals, Slack, Telegram</div><h3>Nothing spends without you</h3>
+      <div class="vo"><i>VOICE</i>Every step streams live. Anything that sends, posts or spends waits in Approvals until you say yes, right here, or from Slack, Telegram or your phone.</div>
+      <ul class="sync">
+        <li><b>"streams live"</b>: an answer streams in a chat.</li>
+        <li><b>"Approvals"</b>: the sidebar lights up and the card is framed whole. <b>"yes"</b>: the Approve click lands on the word.</li>
+        <li><b>"Slack, Telegram or your phone"</b>: three devices slide in, in 3D, each tapping Approve in order with the words.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/B07a.jpg" alt=""><span class="lab">Studio, Schedules, Settings, real</span></div>
+    <div>
+      <div class="tc">4f · 1:26 to 1:36 · Tour: Studio, Schedules, your brand</div><h3>The rest of the sidebar</h3>
+      <div class="vo"><i>VOICE</i>Studio makes videos and ads right in your browser. Schedules keep it all running on autopilot. And Settings puts the whole dashboard in your brand.</div>
+      <ul class="sync">
+        <li><b>"Studio"</b>: a clip job finishes and captioned clips appear.</li>
+        <li><b>"Schedules"</b>: the weekly calendar of scheduled agents.</li>
+        <li><b>"your brand"</b>: a website is pasted, and the whole dashboard repaints in the brand's colours and logo with a wipe.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><img src="assets/ws-quality-bar.jpg" alt=""><span class="lab">quality bar: your Winning Statics ads</span></div>
+    <div>
+      <div class="tc">5 · 1:37 to 1:59 · One agent, start to finish</div><h3>Static Ad Factory, with your winning templates</h3>
+      <div class="vo"><i>VOICE</i>Now watch one agent work: Static Ad Factory. I give it my website. It picks proven layouts from the Winning Statics library, writes the angles, and designs twenty scroll-stopping ads with my real product photos, in every size. I approve, and they wait in Meta, paused, until I launch.</div>
+      <ul class="sync">
+        <li><b>"my website"</b>: the website is typed into the agent and the plan streams.</li>
+        <li><b>"proven layouts"</b>: winning template cards fan out like a deck, then each morphs into a Northbound ad.</li>
+        <li><b>"twenty scroll-stopping ads"</b>: the grid builds as a 3D wall, then flattens.</li>
+        <li><b>"real product photos"</b>: zoom to one ad, framed whole.</li>
+        <li><b>"in every size"</b>: 1:1, 4:5 and 9:16 fan out.</li>
+        <li><b>"I approve"</b>: Approve. <b>"paused"</b>: a "20 ads paused in Meta" badge.</li>
+      </ul>
+      <p class="mute small" style="margin-top:8px">The image above is your Winning Statics ads, the bar the film's ads must meet. The real Northbound ads will be generated by the product itself once the template mode is built.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>Free AI <span class="serif">worth up to $100 a month</span></b><b>+ tools <span class="serif">worth about $350</span></b></div></div>
+    <div>
+      <div class="tc">6 · 2:00 to 2:14 · The free AI value</div><h3>A big value, said like one</h3>
+      <div class="vo"><i>VOICE</i>And it all runs on free AI. Your farm comes connected to free AI models worth up to a hundred dollars a month, plus built-in tools worth about three hundred and fifty. Add your own keys anytime, with a spend cap.</div>
+      <ul class="sync">
+        <li><b>"free AI models"</b>: a receipt prints; model lanes (Gemini, GLM, Llama and more) line up with their prices and total to $100.</li>
+        <li><b>"built-in tools"</b>: the tools stack adds up to $350.</li>
+        <li><b>"spend cap"</b>: the receipt is stamped "Included". Cut to the real AI models settings showing the cap.</li>
+      </ul>
+      <p class="mute small" style="margin-top:8px">Numbers from priced vendor pages, 29 Nov 2026: up to about $110 a month for the free models at full use, about $350 a month typical for the tools. Small print on screen: "Typical use, list prices, not affiliated".</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><b>Over 40 <span class="serif">one-minute tutorials</span></b><span class="mute">@headcountai on YouTube</span></div></div>
+    <div>
+      <div class="tc">7 · 2:15 to 2:23 · Tutorials</div><h3>The real channel</h3>
+      <div class="vo"><i>VOICE</i>New to it? Over forty one-minute tutorials on YouTube take you from setup to your first booked call.</div>
+      <ul class="sync">
+        <li><b>"tutorials on YouTube"</b>: the real @headcountai channel, its playlists scrolling in perspective, then a 2 s clip of a real tutorial playing.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="shot"><div class="mg"><img src="assets/presenter-c.jpg" alt="" style="width:26%;border-radius:18%;aspect-ratio:1;object-fit:cover"><b>See you <span class="serif">inside the product</span></b></div></div>
+    <div>
+      <div class="tc">8 · 2:23 to 2:31 · Close</div><h3>The invitation</h3>
+      <div class="vo"><i>VOICE</i>Pay once, and the whole team is yours. See you inside the product.</div>
+      <ul class="sync">
+        <li><b>"Pay once"</b>: the presenter grows back big.</li>
+        <li><b>"See you inside the product"</b>: the end card with ecomagents.ai/headcount, and the 42 tiles pulse once. The music ends on a button.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Motion graphics direction</div>
+  <h2>The portfolio bar</h2>
+  <div class="grid2">
+    <div class="card"><h3>Rules</h3><ul>
+      <li>One continuous camera language: a 3D camera that dives into the product, glides along the sidebar and pulls back out for motion graphics. No flat slides.</li>
+      <li>Every graphic is built from the product's own pieces (agent tiles, cards, the pipeline, the receipt), not generic shapes.</li>
+      <li>Kinetic type lands on the spoken syllable. Hits land on the music downbeats.</li>
+      <li>Depth of field, light sweeps, soft motion blur, layered parallax. Lime used as light, not paint.</li>
+      <li>Big moments: the payroll shatter into 42, the template deck morphing into ads, the living pipeline, the 3D device triptych, the printed receipt, the playlist wall.</li>
+    </ul></div>
+    <div class="card"><h3>Screen Studio rules</h3><ul>
+      <li>The cursor moves on a smooth path and clicks on the spoken word.</li>
+      <li>Zoom in to show, zoom out to move on. The focused element always sits whole in frame with at least 6% margin. Nothing is cut at an edge.</li>
+      <li>One idea per screen. Never more than one screen change per sentence.</li>
+      <li>The presenter bubble never covers what is being shown.</li>
+      <li>QA gate: every sync point checked within 0.1 s, every zoom frame checked for clipped elements.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="k">Being built now, so the film shows the real product</div>
+  <div class="grid2">
+    <div class="card"><h3>In the product</h3><ul>
+      <li><b>Static Ad Factory with Winning Statics templates:</b> it picks proven templates for the brand, fills them the way Winning Statics does, and generates with GPT Image 2. That uses the buyer's own image key with the cost shown before the yes. The free fallback is the current ads.</li>
+      <li><b>Lead Generator and Closer:</b> a new one-click flow with a pipeline view: find, enrich, write, send, reply, book.</li>
+    </ul></div>
+    <div class="card"><h3>Running in parallel</h3><ul>
+      <li>The 45 tutorials uploading to YouTube in 12 category playlists.</li>
+      <li>After you approve this, production follows the same order: voice, presenter, real stills, edit, motion graphics pass, full QA.</li>
+    </ul></div>
+  </div>
+  <div class="img" style="margin-top:18px"><img src="assets/ws-quality-bar.jpg" alt="Winning Statics ads contact sheet"></div>
+  <p class="mute small">Quality bar for the film's ads: your own Winning Statics ads.</p>
+</section>
+
+<section>
+  <div class="k">Your call</div>
+  <h2>One decision</h2>
+  <p><b>Winning Statics templates inside Headcount:</b> include a starter set free in every farm (I suggest the top 40, across all 10 styles), with the full library of 1,169 for buyers who add Winning Statics? Or include all of them?</p>
+</section>
+
+</main>
+<footer><div class="wrap">Headcount AI · demo film v3 script and screenplay · 30 Nov 2026 · <a href="../v2/">v2</a> · <a href="../">v1</a></div></footer>
+</body>
+</html>
