@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount film v5 review</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--panel:#0f1114;--line:#23272d;--ink:#f4f2ec;--mute:#a3a7ad;--acc:#c6ff3d;--acc-ink:#0a0c06;--warn:#ffc65c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 18px}
+.k{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--acc)}
+h2{font-size:clamp(20px,2.8vw,26px);margin:0 0 12px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:"Geist Mono",monospace;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.film{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--mute);font-size:12px;font-weight:500;text-transform:uppercase;background:var(--panel)}
+td.b{font-family:"Geist Mono",monospace;font-size:12px;color:var(--acc);white-space:nowrap}
+td .was{color:var(--mute)}
+.new{display:inline-block;font:500 11px "Geist Mono",monospace;color:var(--acc-ink);background:var(--acc);border-radius:6px;padding:1px 6px;margin-right:6px}
+ul{margin:0;padding-left:18px}li{margin:6px 0}
+.note{border:1px solid rgba(255,198,92,.4);background:rgba(255,198,92,.06);border-radius:12px;padding:14px 16px}
+.note b{color:var(--warn)}
+.mute{color:var(--mute)}.small{font-size:13px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="k">Headcount AI · landing page header film</div>
+  <h1>Film v5, <em>for your review</em></h1>
+  <p class="lead">An edit of the live v4 film, not a rebuild. The Claude start, the command center, Lead Generator and Closer, approvals from Slack and Telegram, and the brand theming are kept. This is the cut as it would ship: 1.15x speed with the flat music mix, exactly like v4 on the page today.</p>
+  <div class="chips"><span class="chip">2:18 on the page (v4: 2:00)</span><span class="chip">2:38 at 1x (v4: 2:19)</span><span class="chip">INR only</span><span class="chip">Same voice: Paul 0.96</span><span class="chip">Not live yet</span></div>
+</header>
+
+<section>
+  <div class="film"><video controls playsinline preload="metadata" poster="poster.jpg" src="headcount-film-v5-review.mp4"></video></div>
+  <p class="small mute" style="margin-top:10px">Sound on. Subtitles are burned in, as on the page.</p>
+</section>
+
+<section>
+  <h2>What changed against v4</h2>
+  <div class="tw"><table>
+    <tr><th>Beat</th><th>v4</th><th>v5</th></tr>
+    <tr><td class="b">Hook</td><td class="was">"…watch them make ads, find buyers and book calls. And stay for the last part…"</td><td>"This is what 42 AI marketers look like. 10 departments, 61 workflows, 127 skills and over 100 tools. And stay for the last part…" On screen: built for any business, with SaaS, Agencies, Local services, Coaches and Ecommerce.</td></tr>
+    <tr><td class="b">Dashboard</td><td class="was">"The moment you buy, your dashboard has every agent, seven bonuses and step-by-step guides."</td><td>Cut: it repeated the ending, where the 7 bonuses now land.</td></tr>
+    <tr><td class="b">Claude</td><td class="was">"…It works on a free or paid plan, and in ChatGPT too."</td><td>Same Claude start. <span class="new">New</span>"It also runs in ChatGPT with Codex, in OpenClaw and in Hermes, and free plans work too, within their limits." On screen: Codex "any plan, Free included".</td></tr>
+    <tr><td class="b">Cloud</td><td class="was">"You can also put the whole team on your own free cloud. It takes three steps…"</td><td><span class="new">New</span>"Want it running around the clock, with nothing to install? Headcount Cloud puts your own agent farm on our cloud, live about 15 minutes after you pay, with 10,000 AI credits and 12 months of hosting. Or set it up yourself, free, in 3 steps." Real screens: the ₹4,999 add-on with the business name field, the dashboard card going from Setting up to Ready, Open my farm, a real hosted farm with 10,000 credits, then v4's free guide in 3 steps.</td></tr>
+    <tr><td class="b">Command center</td><td class="was">"…Have an API key? Paste it in. Or send a screenshot…"</td><td>Kept to "…and you're good to go." The key and screenshot lines are cut to make room.</td></tr>
+    <tr><td class="b">Customize</td><td class="was">(none)</td><td><span class="new">New</span>"Make any agent yours. Add rules in plain words, pick when it runs, and choose: ask you first, or run on its own." Real farm screens: a rule added in plain words, a Monday 09:00 schedule, Ask me first, and the Auto-run check.</td></tr>
+    <tr><td class="b">Flow, approvals, brand</td><td class="was">Lead Generator and Closer; Slack, Telegram, phone; your brand</td><td>Unchanged, same audio.</td></tr>
+    <tr><td class="b">Payoff</td><td class="was">"…it all runs on free AI… more than enough to run your whole agent team."</td><td><span class="new">New</span>"Now, the part people don't believe. All of this runs on free AI credits worth over ₹30,000 a month. 10 free models: when one hits its limit, the next takes over. And the toolkit comes free too." On screen: ₹0 against ₹30,000+ a month, the 10 free models handing off, and the toolkit receipt at ₹34,143 a month.</td></tr>
+    <tr><td class="b">Support</td><td class="was">"…ask the support chat, or email us and a real person writes back… a full library of video tutorials on YouTube."</td><td>"Stuck? The help chat answers any time, a real person replies within 24 hours, and there are 45 video tutorials on YouTube."</td></tr>
+    <tr><td class="b">Ending</td><td class="was">"Pay once, and the whole team is yours. Your agent farm is waiting for you. Launch now."</td><td><span class="new">New</span>"All of it for ₹2,999, once, with 7 bonuses worth over ₹10,000, and over ₹30,000 a month in free AI credits. Launch now." End card: ₹2,999 one time, 7 bonuses worth ₹10,493, ₹30,000+ a month in free AI credits, Launch now.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Worth knowing before you approve</h2>
+  <div class="note"><ul>
+    <li><b>Length.</b> The new beats needed about 50 seconds and the cuts won back about 30, so v5 runs 2:18 on the page against 2:00 for v4. On approval I also update the page's "2:00" time label.</li>
+    <li><b>45 tutorials, not 50.</b> The @headcountai channel has 45 public tutorials today, so the voice says 45.</li>
+    <li><b>Customize line.</b> The farm has no rules editor for one agent: rules go in through Company Brain ("Add a fact", which every agent follows). So the line says "add rules in plain words", and the schedule and Ask me first or Auto-run are per agent, as shown.</li>
+    <li><b>Add-on price on the page.</b> The live tile shows ₹4,999 against ₹24,999 struck ("80% off at launch"). The cloud launch emails say ₹9,999 with a 50% discount. The film shows the real tile.</li>
+    <li><b>The hosted farm on screen is your QA farm</b>, opened read only, with its address never shown; a fresh farm needs a paid order.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>Checked</h2>
+  <ul>
+    <li>Every spoken number against ecomagents.ai/headcount on 3 Dec 2026, and every product claim against the real screens.</li>
+    <li>Quality gate on the full render: 0 black frames, 0 freezes, 0 unplanned jumps, 61 of 61 sync points and 63 of 63 subtitles within 0.1 s of the word, -16 LUFS, the voice at least 18.7 dB over the music, nothing under the presenter bubble, no lip movement in the silences.</li>
+    <li>INR only, no dashes, no refund or guarantee words, no WhatsApp numbers, demo world only (Northbound Coffee, "Your brand").</li>
+  </ul>
+</section>
+<footer>Reply "approve v5" to ship it: the 1080p and 720p files, poster and VTT go in under the same names, then the tests, the deploy and a check at 390 and 1440 px. Until then the live film stays v4.</footer>
+</div>
+</body>
+</html>
