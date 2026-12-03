@@ -38,6 +38,16 @@ ul{margin:0;padding-left:18px}li{margin:6px 0}
 .note{border:1px solid rgba(255,198,92,.4);background:rgba(255,198,92,.06);border-radius:12px;padding:14px 16px}
 .note b{color:var(--warn)}
 .mute{color:var(--mute)}.small{font-size:13px}
+@media (max-width:720px){
+  .tw{border:0;overflow:visible}
+  table{min-width:0}
+  table tr:first-child{display:none}
+  table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:4px 0;background:var(--panel)}
+  table td{display:block;border:0;padding:6px 14px}
+  td.b{padding-top:12px}
+  td.was::before{content:"v4: ";color:var(--mute);font-weight:600}
+  td.was+td::before{content:"v5: ";color:var(--acc);font-weight:600}
+}
 footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -47,7 +57,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
   <div class="k">Headcount AI · landing page header film</div>
   <h1>Film v5, <em>for your review</em></h1>
   <p class="lead">An edit of the live v4 film, not a rebuild. The Claude start, the command center, Lead Generator and Closer, approvals from Slack and Telegram, and the brand theming are kept. This is the cut as it would ship: 1.15x speed with the flat music mix, exactly like v4 on the page today.</p>
-  <div class="chips"><span class="chip">2:18 on the page (v4: 2:00)</span><span class="chip">2:38 at 1x (v4: 2:19)</span><span class="chip">INR only</span><span class="chip">Same voice: Paul 0.96</span><span class="chip">Not live yet</span></div>
+  <div class="chips"><span class="chip">2:17 on the page (v4: 2:00)</span><span class="chip">2:38 at 1x (v4: 2:19)</span><span class="chip">INR only</span><span class="chip">Same voice: Paul 0.96</span><span class="chip">Not live yet</span></div>
 </header>
 
 <section>
@@ -75,7 +85,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
 <section>
   <h2>Worth knowing before you approve</h2>
   <div class="note"><ul>
-    <li><b>Length.</b> The new beats needed about 50 seconds and the cuts won back about 30, so v5 runs 2:18 on the page against 2:00 for v4. On approval I also update the page's "2:00" time label.</li>
+    <li><b>Length.</b> The new beats needed about 50 seconds and the cuts won back about 30, so v5 runs 2:17 on the page against 2:00 for v4. On approval I also update the page's "2:00" time label.</li>
     <li><b>45 tutorials, not 50.</b> The @headcountai channel has 45 public tutorials today, so the voice says 45.</li>
     <li><b>Customize line.</b> The farm has no rules editor for one agent: rules go in through Company Brain ("Add a fact", which every agent follows). So the line says "add rules in plain words", and the schedule and Ask me first or Auto-run are per agent, as shown.</li>
     <li><b>Add-on price on the page.</b> The live tile shows ₹4,999 against ₹24,999 struck ("80% off at launch"). The cloud launch emails say ₹9,999 with a 50% discount. The film shows the real tile.</li>
